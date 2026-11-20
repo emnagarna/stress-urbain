@@ -215,38 +215,237 @@ title: Suivi du projet
           - La situation de l’utilisateur.
           - Les détails facultatifs.
     - Ajout d’une section de tranche d’âge dans « CivAlert — Créer un compte ».
+    - Suppression du mode invité, afin que chaque signalement soit associé à un vrai compte
 
 
 
 
-## Semaine 4 (25 septembre - 1 octobre )
+## Semaine 4 (25 septembre - 1er octobre)
 
 ### Objectifs de la période
-- faire l interface destinée aux urbanistes sur Figma
-- comment traiter les zones ambigus qui vont se superposer
-- comment identifier concraitement chauqe zone ( flags ..)
-- framework a utiliser
 
-<!--- 
+- Faire l'interface destinée aux urbanistes sur Figma
+- Comment traiter les zones ambiguës qui vont se superposer
+- Comment identifier concrètement chaque zone (flags, etc.)
+- decision du Framework à utiliser
+
 ### Travail réalisé
 
 !!! abstract "Avancement"
-    - [x] 
-    - [x] 
-    - [x] 
+    - [x] Maquette Figma du tableau de bord urbaniste
+        - Vue d'ensemble avec indicateurs clés, carte des signalements, répartition par catégorie et évolution dans le temps
+        - Page d'analyse avec carte de chaleur, indice de stress, analyse par heure et par groupe d'usagers, et classement des catégories prioritaires
+        - Fiche détaillée d'une catégorie, qui explique pourquoi elle est prioritaire à partir des critères du score de gravité
+        - Filtres par période et par territoire, et export des données
+        - [Voir la maquette urbaniste ] https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=146-2&starting-point-node-id=146%3A2
+        - [Voir la maquette utilisateur ] https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=74-2&starting-point-node-id=74%3A2 
 
 
+## Semaine 5 (2 - 8 octobre)
+ 
+### Objectifs de la période
+ 
+- Tester la détection automatique des zones avec OpenStreetMap avant de commencer à coder l'application
+### Travail réalisé
+ 
+!!! abstract "Avancement"
+    - [x] Petit prototype de test de la détection des zones
+        - Carte où l'on choisit un point, puis affichage des zones OSM trouvées autour
+        - Confirmation qu'OSM permet de reconnaître les 8 zones prévues
+ 
+### Décisions et ajustements
+ 
+!!! info "Décisions"
+    - Garder plusieurs zones possibles pour un même endroit, et une correction manuelle si OSM se trompe
+ 
+### Difficultés rencontrées
+ 
+!!! warning "Difficultés"
+    - Le serveur public Overpass n'était pas toujours disponible
+        - Ce problème a mené à importer les données OSM localement dans l'application (semaine 8)
 
+## Semaine 6 (9 - 15 octobre)
+
+### Objectifs de la période
+
+- Créer le projet CivAlert avec React et TypeScript
+- Commencer l'intégration de la maquette Figma de l'application citoyenne
+- Mettre en place la navigation entre les premiers écrans
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Création du projet frontend
+        - Initialisation avec Vite, React et TypeScript
+        - Ajout de React Router pour la navigation et de Lucide pour les icônes
+    - [x] Intégration du style visuel de Figma
+        - Ajout du logo, des illustrations et des icônes SVG
+        - Reprise des couleurs principales de la maquette 
+        - Uniformisation des en-têtes, boutons, cartes, espacements et arrondis
+    - [x] Création des premiers écrans
+        - Bienvenue, accès, création de compte, connexion, accueil et profil
+        - Chaque écran est relié à sa route (`/`, `/acces`, `/creer-compte`, `/connexion`, `/accueil`, `/profil`)
+        - Ajout d'un menu de navigation en bas de l'écran
+    - [x] Première version de l'accueil
+        - Affichage du nom de l'utilisateur
+        - Ajout d'un état vide lorsque l'utilisateur n'a encore fait aucun signalement
 
 ### Décisions et ajustements
 
 !!! info "Décisions"
-  - 
+    - React avec TypeScript pour construire une application qui pourra évoluer
+    - Vite comme outil de développement, pour sa rapidité de démarrage et de rechargement
+    - Un composant par écran dans `src/pages`, pour garder un code lisible
+    - React Router pour changer d'écran sans recharger toute l'application
 
 ### Difficultés rencontrées
 
 !!! warning "Difficultés"
+    - Première utilisation de React et de TypeScript; Il a fallu comprendre les composants, les états, les imports et la navigation
 
 
--->
+## Semaine 7 (16 - 22 octobre)
 
+### Objectifs de la période
+
+- Relier l'application à une vraie base de données
+- Créer un système d'inscription et de connexion sécurisé
+- Mettre en place PostgreSQL avec PostGIS
+- Préparer les tables nécessaires aux signalements
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Création du backend avec Express et TypeScript
+
+    - [x] Mise en place de la base de données PostgreSQL avec l'extension PostGIS 
+
+    - [x] Système d'authentification
+        - Inscription et connexion avec adresse électronique, nom et tranche d'âge
+        - Mots de passe hachés, jamais enregistrés en clair
+        - Session conservée dans un cookie sécurisé et stockée dans PostgreSQL
+    - [x] Connexion du frontend au backend
+        - Les formulaires d'inscription et de connexion appellent maintenant l'API et l'accueil affiche les vraies informations de l'utilisateur
+        - Les pages privées sont inaccessibles sans être connecté
+        - Redirection vers la connexion lorsque l'utilisateur n'a pas de session valide
+
+    - [x] Modèle de données des signalements
+        - Tables pour les zones, les catégories, leurs associations et les signalements
+        - Positions enregistrées en coordonnées géographiques avec PostGIS
+        - 8 zones, 39 catégories standardisées et 78 associations entre zones et catégories
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Architecture en trois parties
+        - Frontend en React et TypeScript
+        - Backend en Express et TypeScript
+        - PostgreSQL et PostGIS pour les données et les calculs géographiques
+    - Session conservée dans un cookie sécurisé plutôt que dans le stockage du navigateur, pour qu'elle ne soit pas accessible par du code JavaScript
+    - Routes privées protégées, pour qu'un utilisateur non connecté ne puisse accéder à aucune donnée
+    - Une même catégorie garde le même code dans toutes les zones, ce qui facilitera les analyses statistiques côté urbaniste
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - La première version de la connexion acceptait n'importe quel mot de passe
+        - Le formulaire redirigeait vers l'accueil sans jamais appeler l'API
+        - Résolu en reliant le formulaire à la route de connexion, qui vérifie le mot de passe
+
+## Semaine 8 (23 - 29 octobre)
+
+### Objectifs de la période
+
+- Développer le parcours de création d'un signalement
+- Ajouter une carte et la géolocalisation au parcours de signalement
+- Importer les données OpenStreetMap de Montréal dans la base
+- Détecter automatiquement la zone où se trouve le signalement
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Page de localisation
+        - Carte Leaflet avec OpenStreetMap
+        - Position détectée par le navigateur, ou choisie manuellement en déplaçant le marqueur
+
+    - [x] Importation des données OpenStreetMap dans PostGIS
+        - Extraction de la zone de Montréal à partir de l'extrait OSM du Québec
+        - Importation avec `osm2pgsql` et un script Lua personnalisé
+        - 82 052 éléments utiles conservés (écoles, parcs, arrêts, pistes cyclables, etc.)
+    - [x] Détection automatique de la zone
+        - Recherche des 8 types de zones dans un rayon de 20 m autour du point
+        - La zone la plus proche est proposée en premier, les autres restent disponibles comme zones secondaires
+  
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Données OSM importées localement plutôt que d'interroger l'API Overpass à chaque signalement
+        - La détection est plus rapide et ne dépend pas d'un service public souvent instable
+    - Rayon de détection limité à 20 m, pour éviter de proposer des lieux trop éloignés
+    - Classement des zones uniquement par distance, sans pondération selon le type de zone
+
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - Le premier classement combinait le type de zone et la distance
+        - Un arrêt à 26 m pouvait être proposé avant un parc à 16 m
+        - Résolu en classant les zones strictement par distance
+## Semaine 9 (30 octobre - 5 novembre)
+ 
+### Objectifs de la période
+ 
+- Permettre à l'utilisateur de confirmer ou corriger la zone détectée
+- Afficher les catégories qui correspondent à la zone choisie
+- Conserver les informations tout au long du parcours de signalement
+- preparer mise en commun 2
+
+### Travail réalisé
+ 
+!!! abstract "Avancement"
+    - [x] Page de choix de la zone
+        - Affichage des zones détectées avec leur distance
+        - Bouton "La bonne zone n'apparaît pas ?" pour choisir manuellement parmi les 8 zones
+    - [x] Page des catégories
+        - Affichage des catégories correspondant à la zone choisie, chacune avec son icône
+    - [x] Brouillon du signalement
+        - Position, zone et catégorie conservées pendant tout le parcours
+    - [x] Présentation à la mise en commun 2
+        - [Voir la présentation](https://canva.link/ou0q9u3b5n0iihp)
+ 
+### Décisions et ajustements
+ 
+!!! info "Décisions"
+    - Correction manuelle toujours possible, pour compenser les données OSM manquantes ou mal étiquetées
+    - Signalement enregistré dans la base seulement une fois toutes les étapes validées, pour éviter les signalements incomplets
+ 
+### Difficultés rencontrées
+ 
+!!! warning "Difficultés"
+    - Les données OSM peuvent être incomplètes ou incorrectes
+        - En partie compensé par le choix manuel de la zone
+        - Une mise à jour régulière du fichier OSM reste à prévoir
+ 
+## Semaine 10 (6 - 12 novembre)
+ 
+### Objectifs de la période
+ 
+- Ajouter la recherche d'adresses à Montréal
+### Travail réalisé
+ 
+!!! abstract "Avancement"
+    - [x] Recherche d'adresse
+        - Importation des 345 966 adresses officielles de la Ville de Montréal dans la base
+        - Suggestions d'adresses affichées pendant la saisie, puis recentrage de la carte sur l'adresse choisie
+ 
+### Décisions et ajustements
+ 
+!!! info "Décisions"
+    - Adresses officielles de la Ville plutôt qu'un service externe, pour avoir des coordonnées précises
+ 
+### Difficultés rencontrées
+ 
+!!! warning "Difficultés"
+    - Le téléchargement direct du fichier des adresses était refusé par le site de la Ville
+        - Résolu en passant par l'API de données ouvertes de Montréal, avec une importation par lots
