@@ -449,3 +449,40 @@ title: Suivi du projet
 !!! warning "Difficultés"
     - Le téléchargement direct du fichier des adresses était refusé par le site de la Ville
         - Résolu en passant par l'API de données ouvertes de Montréal, avec une importation par lots
+
+## Semaine 11 (13 - 19 novembre)
+ 
+### Objectifs de la période
+ 
+- Passer l'application citoyenne d'une application web à une application mobile
+- Faire fonctionner l'application sur un téléphone, reliée au backend existant
+### Travail réalisé
+ 
+!!! abstract "Avancement"
+    - [x] Création d'une application mobile avec React Native et Expo
+        - Nouveau projet séparé, le backend Express et la base PostgreSQL restent les mêmes
+    - [x] Conversion des écrans de compte
+        - Bienvenue, accès, création de compte, connexion, accueil et profil
+    - [x] Conversion du parcours de signalement
+        - Carte native avec `react-native-maps` à la place de Leaflet
+        - Géolocalisation du téléphone, recherche d'adresse, choix de la zone et de la catégorie
+    - [x] Regroupement du code répété dans des composants réutilisables
+    - [x] Test de l'application sur mon téléphone avec Expo Go
+ 
+### Décisions et ajustements
+ 
+!!! info "Décisions"
+    - Réécrire l'application en React Native 
+    - Conversion en deux étapes, d'abord les écrans de compte puis le parcours de signalement, pour tester au fur et à mesure
+    - Conservation de la session par cookie, que le téléphone gère comme un navigateur, ce qui évite de modifier le backend
+ 
+### Difficultés rencontrées
+ 
+!!! warning "Difficultés"
+    - Le téléphone n'arrivait pas à joindre l'API qui tournait sur l'ordinateur
+        - Le réseau Wi-Fi bloquait les connexions entre appareils, et le partage de connexion ne donnait pas d'adresse utilisable
+        - Résolu avec deux tunnels, Cloudflare pour l'API et ngrok pour Expo, qui passent par internet plutôt que par le réseau local
+    - Plusieurs outils de la version web n'existent pas sur mobile
+        - Leaflet, le stockage du navigateur et la géolocalisation du navigateur ont été remplacés par leurs équivalents mobiles
+    - Conflit de versions entre librairies à l'installation
+        - Résolu en configurant npm pour ignorer une dépendance utilisée seulement par la version web
