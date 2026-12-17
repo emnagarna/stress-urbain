@@ -21,7 +21,7 @@ title: Suivi du projet
 
 ---
 
-## Semaine 1 (4–10 Septembre)
+## Semaine 1 (4 - 10 septembre)
 
 ### Objectifs de la période
 <!--- Clarifier la problématique
@@ -92,7 +92,7 @@ title: Suivi du projet
         - Résolu après nettoyage et configuration correcte dans `mkdocs.yml`
 -->
 
-## Semaine 2 (11–17 Septembre)
+## Semaine 2 (11 - 17 septembre)
 
 ### Objectifs de la période
 
@@ -107,7 +107,7 @@ title: Suivi du projet
     - [x] Redéfinition des catégories de problèmes
         - Passage de critères sensoriels (bruit, affluence) à des problèmes concrets et actionnables par une municipalité (trottoir absent, passage piéton absent,
         minuteur trop court, nid de poule, mobilier urbain manquant, etc.)
-    - [x] Recherche de sources officielles pour   justifier lespoids de gravité
+    - [x] Recherche de sources officielles pour justifier les poids de gravité
         - Guides municipaux et provinciaux (Vision Zéro Montréal, Longueuil, Vivre en Ville, OPHQ, CERIU), cadre Safe System Approach de la FHWA
     - [x] Développement d'un script Python pour calculer les
           poids à partir de données réelles
@@ -166,7 +166,7 @@ title: Suivi du projet
         - Résolu en ajoutant une extraction par expression
           régulière dans le script avant le filtrage
 
-## Semaine 3 (18–24 septembre)
+## Semaine 3 (18 - 24 septembre)
 
 ### Objectifs de la période
 - Réviser le score de gravité calculé en semaine 2, suite à un
@@ -190,6 +190,10 @@ title: Suivi du projet
           taux de collision par zone ne reflétait pas
     - [x] Recherche d'échelles de pondération déjà utilisées et
           reconnues
+        - Méthode EPDO (Equivalent Property Damage Only) du Highway Safety Manual
+        - Cadre Safe System Approach de la FHWA
+        - Étude de Toronto (Warsh, Rothman, Slater, 2009) sur les collisions près des écoles
+        - Étude de Virginia Tech (Haus, Gabler) sur le risque de blessure des enfants piétons
     - [x] Créer maquette sur Figma pour l app citoyen
     - [x]  Définition des zones utilisées dans l’application :
         - École
@@ -237,8 +241,8 @@ title: Suivi du projet
         - Page d'analyse avec carte de chaleur, indice de stress, analyse par heure et par groupe d'usagers, et classement des catégories prioritaires
         - Fiche détaillée d'une catégorie, qui explique pourquoi elle est prioritaire à partir des critères du score de gravité
         - Filtres par période et par territoire, et export des données
-        - [Voir la maquette urbaniste ] https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=146-2&starting-point-node-id=146%3A2
-        - [Voir la maquette utilisateur ] https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=74-2&starting-point-node-id=74%3A2 
+        - [Voir la maquette urbaniste](https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=146-2&starting-point-node-id=146%3A2)
+        - [Voir la maquette utilisateur](https://www.figma.com/proto/Sf1NtIFwe9d5tA5wvy7ltp/StressMap-%E2%80%94-App-Citoyen?node-id=74-2&starting-point-node-id=74%3A2) 
 
 
 ## Semaine 5 (2 - 8 octobre)
@@ -392,6 +396,7 @@ title: Suivi du projet
     - Le premier classement combinait le type de zone et la distance
         - Un arrêt à 26 m pouvait être proposé avant un parc à 16 m
         - Résolu en classant les zones strictement par distance
+
 ## Semaine 9 (30 octobre - 5 novembre)
  
 ### Objectifs de la période
@@ -427,6 +432,7 @@ title: Suivi du projet
         - En partie compensé par le choix manuel de la zone
         - Une mise à jour régulière du fichier OSM reste à prévoir
  
+
 ## Semaine 10 (6 - 12 novembre)
  
 ### Objectifs de la période
@@ -486,3 +492,212 @@ title: Suivi du projet
         - Leaflet, le stockage du navigateur et la géolocalisation du navigateur ont été remplacés par leurs équivalents mobiles
     - Conflit de versions entre librairies à l'installation
         - Résolu en configurant npm pour ignorer une dépendance utilisée seulement par la version web
+
+## Semaine 12 (20 - 26 novembre)
+
+### Objectifs de la période
+
+- Rassembler l'application mobile et le serveur dans un seul projet
+- Terminer le parcours de signalement, avec le formulaire, la photo et l'envoi
+- Permettre au citoyen de suivre ses signalements
+- Préparer la mise en commun 3 du 27 novembre
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Réorganisation du projet dans un seul dossier
+        - Dossiers `server` et `mobile`, avec un `.gitignore`, un modèle de `.env` et un README d'installation
+    - [x] Parcours de signalement complet en 5 étapes
+        - Localisation, zone, catégorie, ressenti, puis confirmation avec un numéro de référence (par exemple SIG-2026-0042)
+    - [x] Formulaire adapté à chaque zone et à chaque catégorie
+        - Questions enregistrées dans la base de données plutôt que dans le code de l'application
+        - Règles qui relient chaque question aux zones et aux catégories où elle doit être posée
+        - Le serveur choisit automatiquement les bonnes questions selon ce que la personne signale
+    - [x] Envoi d'un signalement par la nouvelle route `/api/reports`
+        - Chaque réponse est vérifiée par le serveur selon le type de la question et ses choix
+        - Le serveur refait lui-même la détection des zones autour du point
+        - Signalement, zones et réponses enregistrés dans une seule transaction, tout ou rien
+        - Si une réponse manque ou est invalide, rien n'est enregistré et l'application montre la question à corriger
+        - Photo facultative envoyée ensuite et enregistrée sur le serveur avec un nom aléatoire
+    - [x] Suivi pour le citoyen
+        - Accueil avec les compteurs (envoyés, en cours, résolus) et les derniers signalements
+        - Liste et détail de mes signalements
+        - Carte qui montre aussi les signalements des autres citoyens, de façon anonyme
+    - [x] Modèle de données complet
+        - Signalements avec leurs zones détectées et leurs photos
+        - Formulaire avec les questions, leurs règles et les réponses
+        - Données de référence (82 052 lieux OSM, 345 966 adresses, 8 zones et 39 catégories)
+    - [x] Deuxième version du formulaire après l'avoir testé sur des cas réels
+        - Les questions ne sont plus communes à tous, chacune est posée seulement si elle a du sens pour la catégorie
+        - Une question peut cibler une zone et une catégorie en même temps, par exemple le brigadier scolaire pour une traversée près d'une école
+    - [x] Présentation à la mise en commun 3
+        - [Voir la présentation](https://canva.link/vsss445tcpq28ww)
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Questions du formulaire stockées dans la base, pour pouvoir les modifier sans republier l'application
+    - Une question n'est posée que si elle a du sens pour la catégorie et si la réponse aide à décider quoi corriger
+    - Une ligne par réponse dans la base, pour qu'un urbaniste puisse compter facilement les réponses, par exemple les traversées près des écoles avec un marquage effacé
+    - Vérifications et détection des zones refaites par le serveur, pour ne pas dépendre de ce que l'application envoie
+    - Nom aléatoire pour chaque photo, pour qu'on ne puisse pas deviner l'adresse des photos des autres
+    - Prochaines étapes fixées pour la suite
+        - Tester le formulaire
+        - Regrouper les signalements proches
+        - Développer le tableau de bord urbaniste
+        - Ajouter le score de priorité et les filtres
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - L'adresse du tunnel Cloudflare change à chaque relance, il faut la remettre dans l'application à chaque fois
+        - Solution temporaire pour les tests, une version hébergée est prévue
+
+## Semaine 13 (27 novembre - 3 décembre)
+
+### Objectifs de la période
+
+- Trouver une façon d'héberger le projet pour qu'il soit testable sans mon ordinateur
+- Améliorer la page Carte
+- Améliorer l'aspect visuel de l'application sans changer ses fonctionnalités
+- Rendre le code plus lisible pour la suite du projet
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Recherche d'une solution d'hébergement
+        - Plan proposé sans changer les technologies, avec la base PostgreSQL et PostGIS sur Supabase, le serveur Express sur Render et une version web de l'application sur Vercel
+        - Analyse de la taille de la base, 1273 Mo en local, dont environ 920 Mo de tables temporaires de l'import OSM qui ne servent pas à l'application
+    - [x] Simulateur iPhone avec Xcode
+        - L'application tourne directement sur le Mac, sans tunnel
+        - Les changements s'affichent tout de suite à chaque enregistrement
+    - [x] Filtres sur la page Carte
+        - Filtres rapides (mes signalements, 7 derniers jours, en cours, résolus)
+        - Filtres par zone et par catégorie, avec le nombre de filtres actifs
+        - Fiche du signalement affichée en bas quand on touche un point
+        - Icône de la catégorie sur chaque point
+        - Carte centrée sur Montréal ou sur la position de l'utilisateur
+    - [x] Nouvel aspect visuel de certains écrans
+        - Nouveau style pour les écrans du signalement
+        - Flèches de retour sur les écrans de connexion et d'inscription
+    - [x] Mise à jour du README
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Pas d'hébergement pour le moment
+    - Changements visuels limités à l'affichage
+
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - La base faisait 1273 Mo, alors que le plan gratuit de Supabase est limité à 500 Mo
+        - Les données vraiment utilisées font environ 345 Mo, ce qui entre dans la limite
+    - Le simulateur ne démarrait pas, le Terminal n'utilisait pas encore Xcode
+        - Résolu avec `xcode-select`
+
+## Semaine 14 (4 - 10 décembre)
+
+### Objectifs de la période
+
+- Rassembler les 4 étapes du signalement dans une seule page dynamique, comme suggéré par le superviseur
+- Permettre de rejoindre un problème déjà signalé au lieu de créer un doublon
+- Alléger le formulaire
+- Rendre l'application plus accueillante
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Signalement sur une seule page dynamique
+        - La carte reste toujours visible et un panneau en bas change à chaque étape (lieu, zone, problème, ressenti)
+        - Les étapes terminées restent visibles et peuvent être modifiées
+        - Les signalements autour du lieu s'affichent sur la carte et se filtrent au fur et à mesure (zone, puis catégorie)
+    - [x] Option "moi aussi" pour rejoindre un problème déjà signalé
+        - Le citoyen touche un signalement proche et voit un résumé anonyme (nombre de personnes, stress moyen, problème le plus cité)
+        - On ne lui pose que les questions sur son expérience, le problème étant déjà décrit
+        - Le signalement rejoint garde le lien vers le signalement d'origine et apparaît dans Mes signalements avec le badge Rejoint
+    - [x] Formulaire allégé et amélioré
+        - Questions séparées en deux groupes, décrire le problème et décrire son expérience
+    - [x] Recherche de lieux par leur nom, en plus des adresses, avec les données OSM
+        - Par exemple une station de métro, une école ou un parc
+    - [x] Noisette, la mascotte de l'application
+        - Un écureuil dessiné en SVG et animé (queue, respiration, clignement, saut)
+        - Il accompagne le citoyen sur l'accueil, le signalement, la confirmation, la carte et le profil
+        - Ses phrases et son humeur changent selon l'étape, le problème et le niveau de stress
+    - [x] Mise à jour du README
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Ne jamais montrer qui a signalé un problème, seulement un résumé
+    - Un "moi aussi" compte comme un signalement de la personne, pour qu'elle puisse suivre le problème
+    - Les signalements de la même catégorie au même endroit sont regroupés en une seule bulle avec un chiffre
+    - Noisette fait uniquement partie de l'application mobile, sans changement au serveur ni à la base
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - Passer de 4 écrans à une seule page sans perdre la logique existante (détection de zone, catégories, questions, envoi)
+        - Résolu en gardant les mêmes appels au serveur et en changeant seulement l'enchaînement à l'écran
+
+## Semaine 15 (11 - 17 décembre)
+
+### Objectifs de la période
+
+- Faire en sorte que Noisette et l'échelle de stress représentent vraiment ce que vit le citoyen
+- Finaliser l'aspect visuel de l'application
+- Développer le site web des urbanistes, avec les statistiques, la carte et le score de priorité
+- Préparer la présentation finales
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Noisette exprime mieux le stress
+        - Une humeur par niveau de stress, du malaise léger au niveau 1 jusqu'à la panique au niveau 5
+        - Sourcils froncés et goutte de sueur au niveau 3, dents serrées, sueur et queue gonflée au niveau 4, yeux grands ouverts et bouche ouverte au niveau 5
+        - Nouvelles phrases pour les niveaux 4 et 5, 
+        - Noisette agrandi sur tous les écrans
+    - [x] Nouveaux visages de l'échelle de stress
+        - Couleurs du jaune pâle au rouge, sans vert pour que le niveau 1 ne paraisse pas content
+        - Expression de plus en plus tendue à chaque niveau
+    - [x] Noisette ajouté sur les pages de bienvenue, de connexion et d'inscription
+        - Ses phrases réagissent au champ rempli et il ferme les yeux pendant la saisie du mot de passe
+    - [x] Page de bienvenue améliorée
+    - [x] Questions facultatives repliables, avec une flèche pour les afficher
+    - [x] Retrait des questions sur le moment de la journée
+    - [x] Problèmes regroupés en bulles sur l'onglet Carte de l'application
+    - [x] Site web des urbanistes, en React avec Vite
+        - Connexion réservée aux comptes urbanistes
+        - Vue d'ensemble avec les chiffres clés (signalements, citoyens, stress moyen, part de stress élevé)
+        - Graphiques par semaine, par niveau de stress, par catégorie et par zone
+        - Tableau des signalements, avec les "moi aussi" regroupés sous le signalement d'origine
+        - Carte des problèmes, avec des bulles dont la taille dépend du nombre de personnes
+        - Page des priorités avec un score sur 25 et son explication
+        - Filtres par période, catégorie, zone et statut
+        - Regroupement des signalements de la même catégorie à moins de 25 m
+    - [x] Nettoyage des migrations du formulaire en un seul fichier
+
+### Décisions et ajustements
+
+!!! info "Décisions"
+    - Aux niveaux 4 et 5, Noisette montre le stress vécu au lieu de rester calme, pour que le citoyen se sente compris
+    - Rôle urbaniste ajouté aux comptes, vérifié par le serveur à chaque demande du site
+    - Score de priorité calculé avec 5 facteurs notés de 1 à 5
+        - Fréquence, selon le nombre de personnes différentes
+        - Intensité, selon le stress moyen
+        - Persistance, selon le temps entre le premier et le dernier signalement
+        - Vulnérabilité, selon la zone (école ou garderie, résidence pour aînés ou hôpital, transport, piste cyclable)
+        - Proximité, selon la distance au lieu sensible le plus proche
+    - Score sur 25 classé en 4 niveaux (critique, sérieux, modéré, faible)
+    - Fréquence, intensité et persistance calculées à partir des signalements, puisque les questions qui servaient à les mesurer ont été retirées
+    - Recharts pour les graphiques et Leaflet pour la carte du site
+    - Seules les questions encore utilisées sont gardées dans les migrations, l'ancienne version reste dans l'historique git
+
+### Difficultés rencontrées
+
+!!! warning "Difficultés"
+    - Certains signalements n'avaient pas de nom de lieu, par exemple une entrée de métro sans nom dans OSM
+        - Résolu en affichant la station la plus proche, ou sinon l'adresse la plus proche
+    - Plusieurs migrations successives modifiaient les mêmes questions du formulaire
+        - Remplacées par une seule migration, vérifiée sur une base neuve

@@ -16,8 +16,8 @@ title: Vue d'ensemble du projet
     **Session**: Automne 2026  
     **Auteur(s)**: Emna Garna (20262504)  
     **Thème(s)**: Cartographie du stress urbain.  
-    **Superviseur(s)**: Louis Edouard Lafonatant.  
-
+    **Superviseur(s)**: Louis-Édouard Lafontant  
+    **Code du projet**: [github.com/ceduni/stress-urbain](https://github.com/ceduni/stress-urbain)
 
 ## Description du projet
 
@@ -29,16 +29,7 @@ title: Vue d'ensemble du projet
 <!--
 > Présentez le contexte général dans lequel s’inscrit votre projet (social, organisationnel, technologique, éducatif, environnemental, etc.).-->
 
-Les environnements urbains sont concus a partir de plans, de normes
-et de modeles qui capturent difficilement l'experience vecue des
-usagers. Certaines situations generant du stress, danger percu,
-confusion, surcharge, inconfort, ne sont pas visibles lors de la
-conception ou difficilement mesurables a posteriori. Ce projet vise
-a combler cet ecart en permettant aux citoyens de signaler des
-moments de stress vecus dans l'espace urbain, afin de produire une
-representation collective et exploitable pour les concepteurs,
-urbanistes, ingenieurs, decideurs.
-
+Les environnements urbains sont conçus à partir de plans, de normes et de modèles qui capturent difficilement l'expérience vécue des usagers. Certaines situations qui génèrent du stress, comme un danger perçu, de la confusion ou un inconfort, ne sont pas visibles lors de la conception et sont difficiles à mesurer après coup. Ce projet vise à combler cet écart en permettant aux citoyens de signaler les moments de stress vécus dans l'espace urbain, afin de produire une représentation collective et exploitable par les urbanistes, les ingénieurs et les décideurs.
 
 
 ### Problématique
@@ -48,18 +39,9 @@ urbanistes, ingenieurs, decideurs.
 > Le problème doit pouvoir être compris indépendamment de la solution envisagée.
 -->
 
-Comment capter, structurer et analyser des experiences subjectives
-situees, le stress vecu, pour en faire des indicateurs utiles a la
-conception et a l'amelioration des environnements urbains.
-
-<!-- 
-Les approches existantes de cartographie emotionnelle, comme le
-projet Bio Mapping de Christian Nold ou le projet Urban Emotions
-en Allemagne, reposent souvent sur des capteurs biometriques
-ponctuels ou des methodes difficiles a reproduire d'une ville a
-l'autre. Ce projet cherche a proposer une methode plus structuree
-et reutilisable, basee sur des categories de problemes concretes
-plutot que sur une mesure emotionnelle brute.-->
+Comment capter, structurer et analyser des expériences subjectives et localisées, le stress vécu, pour en faire des indicateurs utiles à la conception et à l'amélioration des environnements urbains ?
+ 
+Les approches existantes de cartographie émotionnelle, comme le projet Bio Mapping de Christian Nold, reposent souvent sur des capteurs biométriques ou sur des méthodes difficiles à reproduire d'une ville à l'autre. Les plateformes de signalement citoyen, comme 311 Montréal ou FixMyStreet, recueillent des problèmes urbains mais ne mesurent pas le stress vécu et n'aident pas à décider quoi corriger en premier.
 
 ### Proposition et objectifs
 
@@ -68,50 +50,63 @@ plutot que sur une mesure emotionnelle brute.-->
 > Assurez-vous d'avoir, dans la mesure du possible, des objectifs mesurables, raisonnnables dans le temps et non redondants entre eux.
 -->
 
-Le projet propose une plateforme a deux volets, une application
-ou les citoyens signalent des problemes urbains concrets et
-actionnables (absence de passage pieton, trottoir manquant,
-minuteur de traverse trop court, nid de poule, absence de
-mobilier urbain, etc.), et un site web destine aux urbanistes
-pour visualiser ces signalements sur une carte et prioriser les
-interventions.
-
-Contrairement a une approche basee sur le ressenti general (bruit,
-affluence), les categories de problemes ont ete definies pour
-correspondre a des enjeux qu'une municipalite peut directement
-corriger.
+Le projet propose CivAlert, une plateforme à deux volets.
+ 
+- **Une application mobile pour les citoyens**, qui leur permet de signaler un problème urbain concret (passage piéton absent, trottoir endommagé, temps de traversée trop court, nid-de-poule, éclairage, etc.) et le stress qu'il leur a causé.
+- **Un site web pour les urbanistes**, qui leur permet de voir les signalements sur une carte, de suivre des statistiques et de savoir quels problèmes traiter en priorité.
+ 
+Contrairement à une approche basée sur le ressenti général (bruit, affluence), les catégories de problèmes correspondent à des enjeux qu'une municipalité peut directement corriger.
 
 Objectifs du projet :
 
-* Collecter des signalements de stress geolocalises aupres des citoyens.
-* Detecter automatiquement le type de zone autour du citoyen (ecole, hopital, station de transport, parc, commerce, type de route) pour filtrer les categories de problemes pertinentes.
-* Structurer ces donnees selon une echelle de gravite coherente entre les categories.
-* Produire des visualisations et analyses utiles pour les concepteurs (carte de chaleur, classement des zones prioritaires).
+* Collecter des signalements de stress géolocalisés auprès des citoyens, sur téléphone.
+* Détecter automatiquement le type de lieu autour du signalement (école, garderie, hôpital, station de transport, piste cyclable, etc.) pour ne proposer que les catégories de problèmes qui ont du sens à cet endroit.
+* Poser un formulaire adapté à chaque catégorie, avec seulement les questions utiles pour décider quoi corriger.
+* Éviter les doublons en permettant au citoyen de rejoindre un problème déjà signalé près de lui ("moi aussi").
+* Donner aux urbanistes une vue d'ensemble (chiffres clés, graphiques, carte) et un score de priorité expliqué pour chaque problème.
 
 ### Méthodologie
 
 <!--
 > Expliquez comment vous comptez aborder le projet : démarche générale, grandes étapes prévues, itérations, types de validations envisagées.
 -->
-* **Detection de zone** : la position du citoyen est croisee avec les donnees OpenStreetMap (via l'API Overpass pour un signalement ponctuel, ou un extrait local du Quebec pour l'analyse a grande echelle) afin de determiner le type de zone(ecole, hopital, station de transport, parc, commerce, type de route).
-* **Echelle de gravite** : chaque probleme signale se voit attribuer un poids de 1 a 5, compose de trois facteurs, un poids de base propre au probleme (danger intrinseque), un
-ajustement selon le type de zone (calcule a partir des donnees reelles de collisions de la Ville de Montreal), et un coefficient de vulnerabilite de la population (appuye sur le cadre Safe System Approach de la FHWA et des etudes sur la vulnerabilite des enfants pietons).
-* **Validation des poids** : les poids ont ete etablis en combinant deux approches independantes, une analyse quantitative a partir du jeu de donnees Collisions routieres de la Ville de Montreal (218272 collisions depuis 2012), et une analyse qualitative basee sur des guides et normes municipales existants (Vision Zero Montreal, guide de Longueuil, Vivre en
-Ville, etc.).
 
-<!--
-### Validation et Évaluation
+* **Démarche itérative.** Le projet a avancé par étapes d'une semaine, avec une validation régulière auprès du superviseur et lors des mises en commun. Plusieurs choix ont été revus en cours de route, par exemple le passage d'une application web à une application mobile en React Native, ou le regroupement du signalement sur une seule page.
+* **Détection de zone.** Les lieux d'OpenStreetMap pour Montréal (82 052 lieux) sont importés dans PostgreSQL avec PostGIS. À chaque signalement, le serveur cherche les types de zones à moins de 20 m du point et propose le plus proche, que le citoyen peut corriger.
+* **Recherche du lieu.** Le citoyen peut utiliser sa position, chercher une adresse parmi les 345 966 adresses officielles de la Ville de Montréal, chercher un lieu par son nom ou toucher la carte.
+* **Formulaire adapté.** Les questions sont stockées dans la base avec des règles qui les relient aux zones et aux catégories. Le serveur choisit les bonnes questions et vérifie chaque réponse avant d'enregistrer le signalement.
+* **Regroupement.** Les "moi aussi" sont rattachés au signalement d'origine. Sur le site des urbanistes, les problèmes de la même catégorie à moins de 25 m sont regroupés en un seul lieu avec PostGIS.
+* **Score de priorité.** Chaque lieu reçoit un score sur 25, la somme de 5 facteurs notés de 1 à 5.
+    * **Fréquence**, selon le nombre de personnes différentes qui ont signalé le problème.
+    * **Intensité**, selon le stress moyen déclaré.
+    * **Persistance**, selon le temps écoulé entre le premier et le dernier signalement.
+    * **Vulnérabilité**, selon le type de zone (école ou garderie, hôpital ou résidence pour aînés, transport, piste cyclable).
+    * **Proximité**, selon la distance au lieu sensible le plus proche (école, garderie, hôpital, résidence pour aînés).
+ 
+    Le score classe les problèmes en 4 niveaux (critique, sérieux, modéré, faible). Le facteur de vulnérabilité s'appuie sur les recherches des premières semaines, le cadre Safe System de la FHWA et l'étude de Toronto sur les collisions près des écoles (voir [Références](references.md)).
 
-
-> Indiquez comment vous évaluerez que votre solution répond aux objectifs du projet (ex. scénarios d’usage, tests, retours utilisateurs, indicateurs qualitatifs ou quantitatifs).
-
-
+### Validation et évaluation
+ 
+* **Tests du parcours complet** à chaque étape, sur le simulateur iPhone et sur mon téléphone, de la création de compte jusqu'à l'envoi d'un signalement et son affichage sur le site des urbanistes.
+* **Vérifications automatiques** avec TypeScript sur l'application, le serveur et le site, avant chaque envoi sur git.
+* **Vérification des données**, par exemple les migrations testées sur une base neuve pour confirmer qu'elles donnent le même formulaire que la base actuelle.
+* **Retours du superviseur et des mises en commun**, qui ont mené à plusieurs changements (facteur de vulnérabilité, page de signalement dynamique, "moi aussi").
+* **Limite actuelle.** L'application n'a pas encore été testée par d'autres citoyens. Les signalements actuels sont des données de test, donc les statistiques et le score servent à démontrer la méthode plutôt qu'à décrire la situation réelle à Montréal.
+ 
+ 
 ## Échéancier
-
+ 
 !!! info
     Le suivi complet est disponible dans la page [Suivi de projet](suivi.md).
-
-| Activités                      | Début   |   Fin   | Livrable                            | Statut      |
-|--------------------------------|---------|---------|-------------------------------------|-------------|
-
--->
+ 
+| Activités | Début | Fin | Livrable | Statut |
+|---|---|---|---|---|
+| Recherche, projets similaires et catégories de problèmes | 4 sept. | 24 sept. | Catégories et zones, sources de pondération | Terminé |
+| Maquettes de l'application et du tableau de bord | 18 sept. | 1er oct. | Maquettes Figma | Terminé |
+| Première version web (comptes, base de données, détection de zone) | 2 oct. | 5 nov. | Application web et serveur | Terminé |
+| Recherche d'adresse et passage à React Native | 6 nov. | 19 nov. | Application mobile | Terminé |
+| Formulaire adapté, envoi et suivi des signalements | 20 nov. | 26 nov. | Parcours de signalement complet, mise en commun 3 | Terminé |
+| Carte avec filtres, nouvel aspect visuel | 27 nov. | 3 déc. | Application mise à jour sur git | Terminé |
+| Page de signalement dynamique, "moi aussi", Noisette | 4 déc. | 10 déc. | Nouvelle page de signalement | Terminé |
+| Site des urbanistes et score de priorité | 11 déc. | 17 déc. | Site web des urbanistes | Terminé |
+| Hébergement et tests avec plusieurs citoyens | | | Version testable en ligne | À faire |
